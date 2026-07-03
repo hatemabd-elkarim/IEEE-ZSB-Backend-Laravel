@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout title="Contact Us">
     <h1>
         contact us at ceo@laravel.com
     </h1>

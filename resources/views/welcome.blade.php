@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout title="Welcome">
     <h1>
         Welcome to laravel!
     </h1>
