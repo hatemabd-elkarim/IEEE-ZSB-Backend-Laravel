@@ -36,6 +36,18 @@
             margin-right: 1rem;
         }
 
+        .card{
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .max-w-7xl {
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+
         main {
             padding: 2rem;
         }
