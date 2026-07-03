@@ -1,6 +1,7 @@
 <x-layout title="Welcome">
     <h1>
-        Welcome to laravel!
+        {{ $greeting }}, {{ $person }}! 
+        <!-- blade syntax for echoing variables similar to  echo $greeting . ', ' . $person . '!' in php -->
     </h1>
 
     <x-card class="max-w-7xl">
