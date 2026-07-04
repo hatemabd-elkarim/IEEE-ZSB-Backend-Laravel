@@ -1,10 +1,10 @@
 @props(
-    ['title' => 'Default Title']
-    /* 
-    anything passed to component and not defined explicitly in the $props is 
-    considered as an attribute 
-    can be accessed using $attributes variable (which is an instance of Illuminate\View\ComponentAttributeBag
-    */
+['title' => 'Default Title']
+/*
+anything passed to component and not defined explicitly in the $props is
+considered as an attribute
+can be accessed using $attributes variable (which is an instance of Illuminate\View\ComponentAttributeBag
+*/
 )
 
 <!DOCTYPE html>
@@ -14,7 +14,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
-    <style>::after {
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        ::after {
             box-sizing: border-box;
         }
 
@@ -36,7 +39,7 @@
             margin-right: 1rem;
         }
 
-        .card{
+        .card {
             background-color: #f9f9f9;
             border: 1px solid #ddd;
             border-radius: 5px;
@@ -51,7 +54,7 @@
         main {
             padding: 2rem;
         }
-        </style>
+    </style>
 </head>
 
 <body>
@@ -59,6 +62,7 @@
         <a href="/">Home</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
+        <a href="/idea">Ideas</a>
     </nav>
 
     <main>

@@ -16,3 +16,13 @@ Route::get('/about', function () {
 
 
 Route::view('/contact', 'contact'); // Route::view(uri, view_file)
+
+Route::view('/idea', 'idea');
+
+Route::post('/idea', function () {
+    $idea = request('idea');
+
+    session()->push('ideas', $idea);
+
+    return redirect('/')->with('success', 'Idea submitted successfully!');
+});

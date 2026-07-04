@@ -7,6 +7,18 @@
     <x-card class="max-w-7xl">
         <p>Placeholder for a card object</p>
     </x-card>
+
+    @if(count(session('ideas')))
+    <div class="mt-6 text-gray-500">
+        <h2 class="font-bold">Your ideas</h2>
+
+        <ul class="mt-6">
+            @foreach(session('ideas') as $idea)
+            <li class="mb-2">{{ $idea }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
 </x-layout>
 
 {{--
