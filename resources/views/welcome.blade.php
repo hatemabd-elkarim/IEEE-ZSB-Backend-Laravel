@@ -9,7 +9,7 @@
     </x-card>
 </x-layout>
 
-<!--
+{{--
     Blade components are prefixed with x- and are used to include reusable components in the view
 
     Blade directives are prefixed with @ symbol, and are used for control structures, loops, etc.
@@ -38,7 +38,4 @@
     
     @can('permission') - checks if the user has the given permission
     @endcan - end of can directive
-
-
-    
--->
+--}}
