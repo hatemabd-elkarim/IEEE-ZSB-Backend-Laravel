@@ -4,18 +4,9 @@ use App\Models\Idea;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    // $ideas = Idea::all();
-    // $ideas = Idea::where('state', 'complete')->get();
-    $ideas = Idea::query()
-        ->when(request('state'), function ($query, $state) {
-            $query->where('state', $state);
-        })
-        ->get();
-
     return view('welcome', [
         'greeting' => 'Hello',
-        'person' => request('name', 'World'),
-        'ideas' => $ideas
+        'person' => request('name', 'World')
     ]);
 });
 
@@ -27,14 +18,25 @@ Route::get('/about', function () {
 
 Route::view('/contact', 'contact'); // Route::view(uri, view_file)
 
-Route::view('/idea', 'idea');
+Route::view('/ideas', 'ideas.index', [
+    'ideas' => Idea::all()
+]);
 
-Route::post('/idea', function () {
+Route::post('/ideas', function () {
     $idea = request('idea');
 
     Idea::create([
         'description' => $idea,
     ]);
 
-    return redirect('/')->with('success', 'Idea submitted successfully!');
+    return redirect('/ideas')->with('success', 'Idea submitted successfully!');
+});
+
+
+Route::get('/ideas/{id}', function ($id) {
+    $idea = Idea::findOrFail($id);
+    
+    return view('ideas.show', [
+        'idea' => $idea
+    ]);
 });

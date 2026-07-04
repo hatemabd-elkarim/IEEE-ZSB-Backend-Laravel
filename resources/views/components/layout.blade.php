@@ -62,7 +62,7 @@ can be accessed using $attributes variable (which is an instance of Illuminate\V
         <a href="/">Home</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
-        <a href="/idea">Ideas</a>
+        <a href="/ideas">Ideas</a>
     </nav>
 
     <main>

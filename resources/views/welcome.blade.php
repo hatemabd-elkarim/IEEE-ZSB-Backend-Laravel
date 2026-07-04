@@ -8,17 +8,6 @@
         <p>Placeholder for a card object</p>
     </x-card>
 
-    @if($ideas->isNotEmpty()) {{-- ideas is passed as a collection --}}
-    <div class="mt-6 text-gray-500">
-        <h2 class="font-bold">Your ideas</h2>
-
-        <ul class="mt-6">
-            @foreach($ideas as $idea)
-            <li class="mb-2">{{ $idea->description }}</li>
-            @endforeach
-        </ul>
-    </div>
-    @endif
 </x-layout>
 
 {{--

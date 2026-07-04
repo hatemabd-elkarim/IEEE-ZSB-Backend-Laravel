@@ -1,5 +1,5 @@
 <x-layout>
-    <form action="/idea" method="POST">
+    <form action="/ideas" method="POST">
         @csrf
         <div class="col-span-full">
             <label for="idea" class="block text-sm/6 font-medium text-gray-700">New Idea</label>
@@ -13,4 +13,17 @@
         <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Submit</button>
 
     </form>
+
+
+    @if($ideas->isNotEmpty()) {{-- ideas is passed as a collection --}}
+    <div class="mt-6 text-gray-500">
+        <h2 class="font-bold">Your ideas</h2>
+
+        <ul class="mt-6">
+            @foreach($ideas as $idea)
+            <li class="mb-2">{{ $idea->description }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
 </x-layout>
