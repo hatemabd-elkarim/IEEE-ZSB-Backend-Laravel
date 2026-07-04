@@ -1,11 +1,15 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    $ideas = DB::table('ideas')->get();
+
     return view('welcome', [
         'greeting' => 'Hello',
-        'person' => request('name', 'World')
+        'person' => request('name', 'World'),
+        'ideas' => $ideas
     ]);
 });
 
