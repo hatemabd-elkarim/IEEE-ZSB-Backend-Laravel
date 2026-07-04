@@ -38,3 +38,17 @@ Route::get('/ideas/{idea}', function (Idea $idea) {
         'idea' => $idea
     ]);
 });
+
+Route::get('/ideas/{idea}/edit', function (Idea $idea) {
+    return view('ideas.edit', [
+        'idea' => $idea
+    ]);
+});
+
+Route::patch('/ideas/{idea}', function (Idea $idea) {
+    $idea->update([
+        'description' => request('idea')
+    ]);
+
+    return redirect('/ideas/' . $idea->id)->with('success', 'Idea updated successfully!');
+});
