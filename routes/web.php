@@ -1,10 +1,16 @@
 <?php
 
-use Illuminate\Support\Facades\DB;
+use App\Models\Idea;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $ideas = DB::table('ideas')->get();
+    // $ideas = Idea::all();
+    // $ideas = Idea::where('state', 'complete')->get();
+    $ideas = Idea::query()
+        ->when(request('state'), function ($query, $state) {
+            $query->where('state', $state);
+        })
+        ->get();
 
     return view('welcome', [
         'greeting' => 'Hello',
@@ -26,7 +32,9 @@ Route::view('/idea', 'idea');
 Route::post('/idea', function () {
     $idea = request('idea');
 
-    session()->push('ideas', $idea);
+    Idea::create([
+        'description' => $idea,
+    ]);
 
     return redirect('/')->with('success', 'Idea submitted successfully!');
 });
