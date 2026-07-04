@@ -52,3 +52,9 @@ Route::patch('/ideas/{idea}', function (Idea $idea) {
 
     return redirect('/ideas/' . $idea->id)->with('success', 'Idea updated successfully!');
 });
+
+Route::delete('/ideas/{idea}', function (Idea $idea) {
+    $idea->delete();
+
+    return redirect('/ideas')->with('success', 'Idea deleted successfully!');
+});

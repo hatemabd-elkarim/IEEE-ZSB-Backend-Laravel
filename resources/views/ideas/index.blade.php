@@ -21,7 +21,11 @@
 
         <ul class="mt-6">
             @foreach($ideas as $idea)
-            <li class="mb-2">{{ $idea->description }}</li>
+            <li class="mb-2">
+                <a href="/ideas/{{ $idea->id }}" class="block p-4 bg-gray-100 rounded hover:bg-gray-200">
+                    {{ $idea->description }}
+                </a>
+            </li>
             @endforeach
         </ul>
     </div>
