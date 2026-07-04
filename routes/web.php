@@ -33,9 +33,7 @@ Route::post('/ideas', function () {
 });
 
 
-Route::get('/ideas/{id}', function ($id) {
-    $idea = Idea::findOrFail($id);
-    
+Route::get('/ideas/{idea}', function (Idea $idea) {
     return view('ideas.show', [
         'idea' => $idea
     ]);
