@@ -7,6 +7,10 @@
 
         <div class="mb-4">
             <textarea name="idea" id="idea" rows="4" class="block w-full rounded-md bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+
+            @if($errors->has('idea'))
+                <p class="mt-2 text-sm/6 text-xs text-red-600">{{ $errors->first('idea') }}</p>
+            @endif
         </div>
 
         <p class="mt-2 text-sm/6 text-gray-600">Write your idea here...</p>
