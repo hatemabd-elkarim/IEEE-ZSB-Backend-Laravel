@@ -1,15 +1,13 @@
 <x-layout>
     @if($ideas->isNotEmpty()) {{-- ideas is passed as a collection --}}
-    <div class="mt-6 text-gray-500">
-        <h2 class="font-bold">Your ideas</h2>
+    <div class="text-gray-500">
+        <h2 class="text-cyan-500 text-xl font-bold">Your ideas</h2>
 
-        <ul class="mt-6">
+        <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4">
             @foreach($ideas as $idea)
-            <li class="mb-2">
-                <a href="/ideas/{{ $idea->id }}" class="block p-4 bg-gray-100 rounded hover:bg-gray-200">
-                    {{ $idea->description }}
-                </a>
-            </li>
+            <x-idea-card href="/ideas/{{ $idea->id }}">
+                {{ $idea->description }}
+            </x-idea-card>
             @endforeach
         </ul>
     </div>

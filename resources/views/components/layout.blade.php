@@ -25,7 +25,7 @@ can be accessed using $attributes variable (which is an instance of Illuminate\V
 <body>
     <x-nav></x-nav>
 
-    <main class="max-w-3xl mx-auto">
+    <main class="max-w-3xl mx-auto mt-6">
         {{ $slot }}
     </main>
 </body>
