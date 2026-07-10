@@ -1,21 +1,26 @@
 <x-layout>
-    <div class="mt-6 text-lg text-gray-500">
-        <h2 class="font-bold">Your idea</h2>
+    <div class="card bg-neutral p-6">
+        <h2 class="text-cyan-500 text-xl font-medium">Your Idea</h2>
 
-        <div class="mt-6">
-        {{ $idea->description }}
+        <div>
+            <p class="text-white text-lg mt-2">
+                {{ $idea->description }}
+            </p>
         </div>
 
-    <form action="/ideas/{{ $idea->id }}/edit" method="GET" class="mt-6 inline">
-        @csrf
-        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Edit</button>
+        <div class="mt-6">
+            <form action="/ideas/{{ $idea->id }}/edit" method="GET" class="mt-6 inline mr-2">
+                @csrf
+                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Edit</button>
 
-    </form>
+            </form>
 
-    <form action="/ideas/{{ $idea->id }}" method="POST" class="mt-6 inline">
-        @csrf
-        @method('DELETE')
+            <form action="/ideas/{{ $idea->id }}" method="POST" class="mt-6 inline ml-2">
+                @csrf
+                @method('DELETE')
 
-        <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Delete</button>
-    </form>
+                <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Delete</button>
+            </form>
+        </div>
+    </div>
 </x-layout>

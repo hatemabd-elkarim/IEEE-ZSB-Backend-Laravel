@@ -31,6 +31,6 @@
         </ul>
     </div>
     <div class="navbar-end">
-        <a class="btn">Button</a>
+        <a class="btn">Register</a>
     </div>
 </div>
