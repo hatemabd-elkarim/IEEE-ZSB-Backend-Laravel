@@ -6,7 +6,7 @@
         </div>
 
         <div class="mb-6">
-            <textarea name="idea" id="idea" rows="4" class="textarea w-full" placeholder="Write your thoughts here..." required></textarea>
+            <textarea name="idea" id="idea" rows="4" class="textarea w-full @error('idea') textarea-error @enderror" placeholder="Write your thoughts here..." required></textarea>
 
             <x-forms.error name="idea" />
         </div>
