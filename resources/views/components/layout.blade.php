@@ -8,7 +8,7 @@ can be accessed using $attributes variable (which is an instance of Illuminate\V
 )
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -16,56 +16,16 @@ can be accessed using $attributes variable (which is an instance of Illuminate\V
     <title>{{ $title }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        ::after {
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        nav {
-            background-color: #333;
-            color: #fff;
-            padding: 1rem;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            margin-right: 1rem;
-        }
-
-        .card {
-            background-color: #f9f9f9;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            text-align: center;
-        }
-
-        .max-w-7xl {
-            max-width: 80rem;
-            margin: 0 auto;
-        }
-
-        main {
-            padding: 2rem;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-        <a href="/ideas">Ideas</a>
-    </nav>
+    <x-nav></x-nav>
 
-    <main>
+    <main class="max-w-3xl mx-auto">
         {{ $slot }}
     </main>
 </body>
