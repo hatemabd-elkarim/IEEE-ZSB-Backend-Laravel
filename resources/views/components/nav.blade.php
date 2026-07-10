@@ -31,6 +31,17 @@
         </ul>
     </div>
     <div class="navbar-end">
+        @guest
         <a class="btn" href="/register">Register</a>
+        <a class="btn" href="/login">Login</a>
+        @endguest
+
+        @auth
+        <form action="/logout" method="POST">
+            @csrf
+            @method('DELETE')
+            <button class="btn">Logout</button>
+        </form>
+        @endauth
     </div>
 </div>
