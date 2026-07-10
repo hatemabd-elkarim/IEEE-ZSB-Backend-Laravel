@@ -12,8 +12,9 @@
                 name="idea"
                 id="idea"
                 rows="4"
-                class="textarea w-full"
-                required>{{ $idea->description }}</textarea>
+                class="textarea w-full @error('idea') textarea-error @enderror"
+                required>{{ $idea->description }}
+            </textarea>
 
             <x-forms.error name="idea" />
 
