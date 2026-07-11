@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Idea;
+use App\Models\User;
 use App\Http\Requests\IdeaRequest;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class IdeaController extends Controller
 {
@@ -13,8 +14,9 @@ class IdeaController extends Controller
      */
     public function index()
     {
+        $ideas = Auth::user()->ideas;
         return view('ideas.index', [
-            'ideas' => Idea::all()
+            'ideas' => $ideas,
         ]);
     }
 
@@ -35,9 +37,12 @@ class IdeaController extends Controller
             'idea' => ['required', 'min:10', 'max:255']
         ]);
         */
+        /** @var \App\Models\User $user */
+        
+        $user = Auth::user();
 
-        Idea::create([
-            'description' => $request->input('idea')
+        $user->ideas()->create([
+            'description' => $request->input('idea'),
         ]);
 
         return redirect('/ideas')->with('success', 'Idea created successfully!');
