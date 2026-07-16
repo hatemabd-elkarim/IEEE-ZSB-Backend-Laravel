@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Idea;
 use App\Models\User;
 use App\Http\Requests\IdeaRequest;
+use App\Notifications\IdeaPublished;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 class IdeaController extends Controller
@@ -25,8 +26,6 @@ class IdeaController extends Controller
      */
     public function create()
     {
-        Gate::authorize('create', Idea::class); // pass model name, if there is no instance to be passed
-
         return view('ideas.create');
     }
 
@@ -43,9 +42,11 @@ class IdeaController extends Controller
         
         $user = Auth::user();
 
-        $user->ideas()->create([
+        $idea = $user->ideas()->create([
             'description' => $request->input('idea'),
         ]);
+
+        $user->notify(new IdeaPublished($idea));
 
         return redirect('/ideas')->with('success', 'Idea created successfully!');
     }
