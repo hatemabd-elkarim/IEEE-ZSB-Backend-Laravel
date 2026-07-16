@@ -28,7 +28,7 @@
             <li><a href="/about">About</a></li>
             <li><a href="/contact">Contact</a></li>
             <li><a href="/ideas">Ideas</a></li>
-            // defining a gate in a view with @can directive
+            {{-- defining a gate in a view with @can directive --}}
             @can('view-admin')
                 <li><a href="/admin">Admin</a></li>
             @endcan
