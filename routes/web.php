@@ -3,6 +3,7 @@
 use App\Http\Controllers\IdeaController;
 use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionController;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -43,3 +44,9 @@ Route::middleware('guest')->group(
     }
 );
 Route::delete('/logout', [SessionController::class, 'destroy'])->middleware('auth');
+
+Route::get('/admin', function() {
+    Gate::authorize('view-admin'); // protecting route inside the closure or inside the controller function, second method
+
+    return 'private admin area';
+});//->can('view-admin'); // protecting route as a middleware, first method
