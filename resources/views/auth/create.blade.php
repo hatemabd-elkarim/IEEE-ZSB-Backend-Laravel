@@ -16,7 +16,7 @@
             <input type="password" class="input @error('password') input-error @enderror" placeholder="Your Password" name="password" id="password" required autocomplete="new-password" />
             <x-forms.error name='password'></x-forms.error>
 
-            <button class="btn btn-neutral mt-4">Register</button>
+            <button class="btn btn-neutral mt-4" data-test="register-button">Register</button>
         </fieldset>
     </form>
 </x-layout>
