@@ -28,9 +28,24 @@
             <li><a href="/about">About</a></li>
             <li><a href="/contact">Contact</a></li>
             <li><a href="/ideas">Ideas</a></li>
+            {{-- defining a gate in a view with @can directive --}}
+            @can('view-admin')
+                <li><a href="/admin">Admin</a></li>
+            @endcan
         </ul>
     </div>
     <div class="navbar-end">
-        <a class="btn">Register</a>
+        @guest
+        <a class="btn" href="/register">Register</a>
+        <a class="btn" href="/login">Login</a>
+        @endguest
+
+        @auth
+        <form action="/logout" method="POST">
+            @csrf
+            @method('DELETE')
+            <button class="btn">Logout</button>
+        </form>
+        @endauth
     </div>
 </div>

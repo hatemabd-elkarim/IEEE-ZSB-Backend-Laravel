@@ -3,5 +3,5 @@
 ])
 
 @error($name)
-<p class="mt-2 text-error text-xs">{{ $message }}</p>
+    <p class="mt-2 text-error text-xs">{{ $message }}</p>
 @enderror
